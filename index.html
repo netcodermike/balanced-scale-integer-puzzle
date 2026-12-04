@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use numbered weights to solve original balance puzzles and inspect the integer equations that represent each scale.">
+  <title>Balanced Scale Integer Puzzle</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main class="lab balance">
+  <div class="intro"><div><h1>Balanced Scale Integer Puzzle</h1><p>Use numbered weights to solve original balance puzzles and inspect the integer equations that represent each scale.</p></div><a href="https://github.com/netcodermike/balanced-scale-integer-puzzle">Project source ↗</a></div>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">Balance the pans</h2>
+      <svg id="plot" class="plot" viewBox="0 0 600 360" role="img" aria-label="Scale diagram comparing a fixed left-hand total with the selected weights"></svg>
+      <dl id="stats" class="stats"></dl>
+      <div id="results"></div>
+      <p id="status" aria-live="polite"></p>
+    </section>
+    <section class="panel settings" aria-label="Experiment controls">
+      <h2>Controls</h2>
+
+      <label>Puzzle
+        <select id="puzzle"><option value="0">11 units · first balance</option>
+          <option value="1">15 units · repeated weights</option><option value="2">23 units · larger numbers</option></select>
+      </label>
+      <fieldset><legend>Weights for the right pan</legend><div class="weights" id="weights"></div></fieldset>
+      <button type="button" id="clear">Clear right pan</button>
+
+      <details><summary>How it works</summary><p>Select any subset of the available weights. Each token can be used once. Balance means the sum of the selected integers equals the fixed left pan. Some puzzles have multiple solutions.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
